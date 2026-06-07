@@ -1,0 +1,221 @@
+@startuml
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #374151
+  BorderColor #475569
+  FontColor #f9fafb
+}
+skinparam ArrowColor #9ca3af
+skinparam RelationshipLineColor #9ca3af
+skinparam nodesep 40
+skinparam ranksep 35
+
+class User {
+  id: String
+  email: String
+  username: String
+  displayName: String
+  avatar: String?
+  cover: String?
+  bio: String?
+  city: String?
+  birthDate: DateTime?
+  isAdmin: Boolean
+  isVerified: Boolean
+  isPrivate: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+class Car {
+  id: String
+  make: String
+  model: String
+  year: Int
+  engineType: String
+  horsepower: Int?
+  description: String?
+  photo: String?
+  isPrimary: Boolean
+  createdAt: DateTime
+}
+
+class Post {
+  id: String
+  type: String
+  content: String?
+  videoUrl: String?
+  thumbnail: String?
+  location: String?
+  make: String?
+  carModel: String?
+  year: Int?
+  engineType: String?
+  horsepower: Int?
+  tuningType: String?
+  isMarket: Boolean
+  price: Float?
+  views: Int
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+class PostImage {
+  id: String
+  url: String
+  order: Int
+  createdAt: DateTime
+}
+
+class Comment {
+  id: String
+  content: String
+  createdAt: DateTime
+}
+
+class Like {
+  id: String
+  createdAt: DateTime
+}
+
+class Save {
+  id: String
+  createdAt: DateTime
+}
+
+class Repost {
+  id: String
+  comment: String?
+  createdAt: DateTime
+}
+
+class Follow {
+  id: String
+  createdAt: DateTime
+}
+
+class Conversation {
+  id: String
+  lastMessage: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+class Message {
+  id: String
+  content: String
+  type: String
+  isRead: Boolean
+  createdAt: DateTime
+}
+
+class TuningProject {
+  id: String
+  title: String
+  description: String?
+  cover: String?
+  budget: Float?
+  deadline: String?
+  totalSteps: Int
+  doneSteps: Int
+  status: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+class MarketListing {
+  id: String
+  title: String
+  description: String?
+  price: Float
+  currency: String
+  category: String
+  condition: String
+  location: String?
+  photos: String?
+  make: String?
+  carModel: String?
+  isSold: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+class Event {
+  id: String
+  title: String
+  description: String?
+  cover: String?
+  location: String
+  latitude: Float?
+  longitude: Float?
+  date: DateTime
+  maxPeople: Int?
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+class EventParticipant {
+  id: String
+  createdAt: DateTime
+}
+
+class Achievement {
+  id: String
+  code: String
+  title: String
+  description: String
+  icon: String
+  threshold: Int
+}
+
+class UserAchievement {
+  id: String
+  unlockedAt: DateTime
+}
+
+class Notification {
+  id: String
+  type: String
+  entityId: String?
+  content: String?
+  isRead: Boolean
+  createdAt: DateTime
+}
+
+User "1" -- "0..*" Car : cars
+User "1" -- "0..*" Post : posts
+User "1" -- "0..*" Comment : comments
+User "1" -- "0..*" Like : likes
+User "1" -- "0..*" Save : saves
+User "1" -- "0..*" Repost : reposts
+User "1" -- "0..*" TuningProject : projects
+User "1" -- "0..*" MarketListing : listings
+User "1" -- "0..*" Event : events
+User "1" -- "0..*" Notification : notifications
+User "1" -- "0..*" UserAchievement : achievements
+
+User "1" -- "0..*" Follow : followers
+User "1" -- "0..*" Follow : following
+
+Post "1" -- "0..*" PostImage : images
+Post "1" -- "0..*" Comment : comments
+Post "1" -- "0..*" Like : likes
+Post "1" -- "0..*" Save : saves
+Post "1" -- "0..*" Repost : reposts
+Post "0..1" -- "1" Car : car
+Post "0..1" -- "1" TuningProject : project
+
+Comment "0..1" -- "0..*" Comment : replies
+
+Conversation "1" -- "0..*" Message : messages
+User "1" -- "0..*" Conversation : conversations
+User "1" -- "0..*" Message : messages
+
+Event "1" -- "0..*" EventParticipant : participants
+User "1" -- "0..*" EventParticipant : eventJoins
+
+Achievement "1" -- "0..*" UserAchievement : users
+Notification "0..1" -- "1" User : sender
+Notification "1" -- "1" User : receiver
+@enduml

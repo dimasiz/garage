@@ -1,0 +1,130 @@
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #1f2937
+  BorderColor #4b5563
+  ArrowColor #9ca3af
+  FontColor #f9fafb
+}
+skinparam rectangle {
+  BackgroundColor #0f172a
+  BorderColor #475569
+  FontColor #f9fafb
+}
+skinparam nodesep 40
+skinparam ranksep 35
+
+actor "Гость" as Guest
+actor "Пользователь" as User
+actor "Администратор" as Admin
+
+rectangle "GarageFeed (Гараж)" {
+  together {
+    usecase "Регистрация" as UC_Register
+    usecase "Вход" as UC_Login
+    usecase "Просмотр профиля" as UC_ViewProfile
+    usecase "Поиск и фильтры" as UC_Search
+  }
+
+  together {
+    usecase "Просмотр ленты" as UC_Feed
+    usecase "Обзор постов" as UC_Explore
+    usecase "Просмотр поста" as UC_ViewPost
+    usecase "Создать пост" as UC_CreatePost
+  }
+
+  together {
+    usecase "Лайкнуть пост" as UC_Like
+    usecase "Сохранить пост" as UC_Save
+    usecase "Репост" as UC_Repost
+    usecase "Комментировать" as UC_Comment
+    usecase "Ответ на комментарий" as UC_Reply
+    usecase "Удалить свой пост" as UC_DeletePost
+  }
+
+  together {
+    usecase "Редактировать профиль" as UC_EditProfile
+    usecase "Добавить авто в гараж" as UC_AddCar
+    usecase "Подписаться на пользователя" as UC_Follow
+    usecase "Отправить сообщение" as UC_Message
+  }
+
+  together {
+    usecase "Создать проект тюнинга" as UC_CreateProject
+    usecase "Просмотр проектов" as UC_ViewProjects
+    usecase "Обновить прогресс проекта" as UC_UpdateProject
+  }
+
+  together {
+    usecase "Подать объявление" as UC_CreateListing
+    usecase "Просмотр рынка" as UC_ViewMarket
+    usecase "Отметить как продано" as UC_MarkSold
+  }
+
+  together {
+    usecase "Создать встречу" as UC_CreateEvent
+    usecase "Просмотр мероприятий" as UC_ViewEvents
+    usecase "Присоединиться к встрече" as UC_JoinEvent
+  }
+
+  together {
+    usecase "Просмотр уведомлений" as UC_Notifications
+    usecase "Достижения" as UC_Achievements
+    usecase "Админ-панель (CRUD)" as UC_AdminPanel
+  }
+}
+
+Guest --> UC_Register
+Guest --> UC_Login
+Guest --> UC_Explore
+Guest --> UC_Search
+Guest --> UC_ViewPost
+Guest --> UC_ViewProfile
+Guest --> UC_ViewMarket
+Guest --> UC_ViewEvents
+
+User --> UC_Feed
+User --> UC_Explore
+User --> UC_Search
+User --> UC_ViewPost
+User --> UC_CreatePost
+User --> UC_Like
+User --> UC_Save
+User --> UC_Repost
+User --> UC_Comment
+User --> UC_Reply
+User --> UC_DeletePost
+User --> UC_ViewProfile
+User --> UC_EditProfile
+User --> UC_AddCar
+User --> UC_Follow
+User --> UC_Message
+User --> UC_CreateProject
+User --> UC_ViewProjects
+User --> UC_UpdateProject
+User --> UC_CreateListing
+User --> UC_ViewMarket
+User --> UC_MarkSold
+User --> UC_CreateEvent
+User --> UC_ViewEvents
+User --> UC_JoinEvent
+User --> UC_Notifications
+User --> UC_Achievements
+
+Admin --> UC_AdminPanel
+
+UC_Comment .> UC_ViewPost : <<extend>>
+UC_Reply .> UC_Comment : <<extend>>
+UC_DeletePost .> UC_ViewPost : <<extend>>
+UC_Like .> UC_ViewPost : <<extend>>
+UC_Save .> UC_ViewPost : <<extend>>
+UC_Repost .> UC_ViewPost : <<extend>>
+UC_UpdateProject .> UC_CreateProject : <<extend>>
+UC_MarkSold .> UC_CreateListing : <<extend>>
+UC_JoinEvent .> UC_ViewEvents : <<extend>>
+UC_Message .> UC_ViewProfile : <<extend>>
+UC_AddCar .> UC_EditProfile : <<extend>>
+UC_Notifications .> UC_Feed : <<extend>>
+UC_Achievements .> UC_Feed : <<extend>>
+@enduml

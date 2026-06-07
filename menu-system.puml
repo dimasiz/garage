@@ -1,0 +1,113 @@
+@startuml menu-system-garagefeed
+' Рисунок 2.4 — Система меню приложения «Гараж» (GarageFeed)
+skinparam backgroundColor #0f172a
+skinparam defaultFontColor #f9fafb
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #9ca3af
+skinparam RectangleBorderColor #475569
+skinparam RectangleBackgroundColor #1f2937
+skinparam PackageBorderColor #475569
+skinparam PackageBackgroundColor #0f172a
+skinparam NoteBorderColor #4b5563
+skinparam NoteBackgroundColor #1e293b
+
+title Система меню веб-приложения «Гараж» (GarageFeed)\n<size:12>рис. 2.4 — навигация по ролям</size>
+
+actor "Гость" as Guest #64748b
+actor "Пользователь" as User #3b82f6
+actor "Администратор" as Admin #f59e0b
+
+package "До входа в систему" as AuthZone #111827 {
+  rectangle "Страница входа\n/login" as LoginPage #1f2937
+  rectangle "Страница регистрации\n/register" as RegisterPage #1f2937
+}
+
+package "После аутентификации\nMainLayout + рабочая область" as MainZone #111827 {
+
+  together {
+    rectangle "**Боковая панель**\n(desktop, слева)" as Sidebar #1e3a5f {
+      rectangle "Лента\n/" as M_Feed
+      rectangle "Обзор\n/explore" as M_Explore
+      rectangle "Создать\n/create" as M_Create
+      rectangle "Проекты\n/projects" as M_Projects
+      rectangle "Рынок\n/market" as M_Market
+      rectangle "Встречи\n/events" as M_Events
+      rectangle "Чат\n/chat" as M_Chat
+      rectangle "Уведомления\n/notifications" as M_Notif
+      rectangle "Достижения\n/achievements" as M_Achieve
+      rectangle "**Админ-панель**\n/admin" as M_Admin #7c2d12
+    }
+  }
+
+  rectangle "**Нижняя панель**\n(mobile)" as BottomBar #1e3a5f {
+    rectangle "Лента" as B_Feed
+    rectangle "Обзор" as B_Explore
+    rectangle "Создать" as B_Create
+    rectangle "Рынок" as B_Market
+    rectangle "Профиль" as B_Profile
+  }
+
+  rectangle "**Рабочая область**\n<Outlet />" as Content #0f172a {
+    rectangle "Поиск\n/search" as P_Search
+    rectangle "Пост / Профиль / Проект\nРынок / Встреча / Диалог" as P_Detail
+    rectangle "Настройки профиля\n/settings" as P_Settings
+  }
+
+  rectangle "Профиль пользователя\n/profile/:username" as M_Profile
+  rectangle "Выход из системы" as M_Logout
+}
+
+' --- Доступ по ролям ---
+Guest --> LoginPage
+Guest --> RegisterPage
+LoginPage -[hidden]right- RegisterPage
+
+User --> Sidebar : открывает\nглавное окно
+User --> BottomBar : mobile
+User --> M_Profile
+User --> M_Logout
+User --> Content
+
+Admin -up-|> User
+Admin --> M_Admin : только\nisAdmin
+
+' --- Связь меню с контентом ---
+M_Feed --> Content
+M_Explore --> Content
+M_Create --> Content
+M_Projects --> Content
+M_Market --> Content
+M_Events --> Content
+M_Chat --> Content
+M_Notif --> Content
+M_Achieve --> Content
+M_Admin --> Content
+
+M_Profile --> P_Detail
+Sidebar ..> P_Search : через шапку\nи прямые ссылки
+Sidebar ..> P_Settings : из профиля
+
+note right of Sidebar
+  **Состав пунктов (desktop):**
+  Лента, Обзор, Создать, Проекты,
+  Рынок, Встречи, Чат,
+  Уведомления, Достижения.
+  Админ-панель — условно,
+  если user.isAdmin = true.
+end note
+
+note bottom of BottomBar
+  На мобильных устройствах
+  часть разделов доступна
+  через выдвижное меню (☰).
+end note
+
+note left of AuthZone
+  Маршруты /login и /register
+  не используют MainLayout.
+  После успешного входа —
+  переход в / (лента).
+end note
+
+@enduml
